@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-console": "off"
+  },
+  "plugins": ["typescript"],
+  "ignorePatterns": ["node_modules", ".svelte-kit", "build", "storybook-static", "coverage"]
+}
