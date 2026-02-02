@@ -45,3 +45,42 @@ export const LongOccupation: Story = {
     },
   },
 };
+
+export const WithFavoriteButton: Story = {
+  args: {
+    character: {
+      id: 2,
+      name: "Marge Simpson",
+      occupation: "Homemaker",
+      age: 36,
+      gender: "Female",
+      status: "Alive",
+      portrait_path: "/character/2.webp",
+      birthdate: "1956-03-19",
+      phrases: ["Hmm..."],
+    },
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "Hover over the card to see the favorite button appear (on desktop).",
+      },
+    },
+  },
+};
+
+export const DeadCharacter: Story = {
+  args: {
+    character: {
+      id: 100,
+      name: "Maude Flanders",
+      occupation: "Homemaker",
+      age: null,
+      gender: "Female",
+      status: "Dead",
+      portrait_path: "/character/100.webp",
+      birthdate: null,
+      phrases: [],
+    },
+  },
+};

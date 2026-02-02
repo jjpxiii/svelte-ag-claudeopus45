@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Character } from '$lib/types/character';
 	import { getImageUrl } from '$lib/services/simpsons-api';
+	import FavoriteButton from './FavoriteButton.svelte';
 
 	interface Props {
 		character: Character;
@@ -11,8 +12,15 @@
 
 <a
 	href="/character/{character.id}"
-	class="group flex items-center gap-4 rounded-lg border border-gray-700 bg-gray-800 p-4 transition-all hover:border-yellow-400 hover:bg-gray-700"
+	class="group relative flex items-center gap-4 rounded-lg border border-gray-700 bg-gray-800 p-4 transition-all hover:border-yellow-400 hover:bg-gray-700"
 >
+	<!-- Favorite button - visible on hover (desktop) or always (mobile) -->
+	<div
+		class="absolute top-2 right-2 z-10 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100"
+	>
+		<FavoriteButton characterId={character.id} size="sm" />
+	</div>
+
 	<img
 		src={getImageUrl(character.portrait_path)}
 		alt={character.name}

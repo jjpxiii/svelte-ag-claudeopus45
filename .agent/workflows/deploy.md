@@ -14,16 +14,20 @@ Your project is already pre-configured for Cloudflare Pages/Workers! Here is how
 ## Deployment Steps
 
 1. **Login to Cloudflare** (first time only)
+
    ```bash
    npx wrangler login
    ```
+
    This will open your browser to authenticate.
 
 2. **Build the Application**
+
    ```bash
    // turbo
    npm run build
    ```
+
    This compiles your SvelteKit app into a Cloudflare Worker compatible format in `.svelte-kit/cloudflare`.
 
 3. **Deploy**

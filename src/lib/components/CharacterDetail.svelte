@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Character } from '$lib/types/character';
 	import { getImageUrl } from '$lib/services/simpsons-api';
+	import FavoriteButton from './FavoriteButton.svelte';
 
 	interface Props {
 		character: Character;
@@ -35,6 +36,10 @@
 			>
 				{character.status}
 			</span>
+			<!-- Favorite button positioned at bottom-right of image -->
+			<div class="absolute -bottom-3 -left-3">
+				<FavoriteButton characterId={character.id} size="lg" />
+			</div>
 		</div>
 
 		<div class="flex-1 text-center md:text-left">
@@ -76,7 +81,7 @@
 			<div class="grid gap-3 md:grid-cols-2">
 				{#each character.phrases as phrase}
 					<div
-						class="rounded-lg border border-yellow-400/30 bg-gray-800 p-4 italic text-gray-300 shadow"
+						class="rounded-lg border border-yellow-400/30 bg-gray-800 p-4 text-gray-300 italic shadow"
 					>
 						"{phrase}"
 					</div>

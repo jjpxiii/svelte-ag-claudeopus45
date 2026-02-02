@@ -2,6 +2,7 @@
 	import type { Character } from '$lib/types/character';
 	import { getImageUrl } from '$lib/services/simpsons-api';
 	import { goto } from '$app/navigation';
+	import FavoriteButton from '$lib/components/FavoriteButton.svelte';
 
 	interface Props {
 		suggestions?: Character[];
@@ -79,12 +80,20 @@
 			showSuggestions = true;
 		}
 	}
+	let suggestionsContainer = $state<HTMLElement | undefined>();
 
-	function handleBlur() {
-		// Delay to allow click on suggestion
+	function handleBlur(event: FocusEvent) {
+		// Check if the new focus target is within the suggestions container
+		const relatedTarget = event.relatedTarget as HTMLElement;
+		if (suggestionsContainer && relatedTarget && suggestionsContainer.contains(relatedTarget)) {
+			// Don't hide if clicking within suggestions
+			return;
+		}
+
+		// Delay to allow click on suggestion or favorite button
 		setTimeout(() => {
 			showSuggestions = false;
-		}, 200);
+		}, 300);
 	}
 </script>
 
@@ -98,7 +107,7 @@
 			onkeydown={handleKeydown}
 			onfocus={handleFocus}
 			onblur={handleBlur}
-			class="w-full rounded-lg border-2 border-yellow-400 bg-gray-800 px-4 py-3 pr-10 text-white placeholder-gray-400 focus:border-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400/50"
+			class="w-full rounded-lg border-2 border-yellow-400 bg-gray-800 px-4 py-3 pr-10 text-white placeholder-gray-400 focus:border-yellow-300 focus:ring-2 focus:ring-yellow-400/50 focus:outline-none"
 			aria-label="Search characters"
 			role="combobox"
 			aria-autocomplete="list"
@@ -122,6 +131,7 @@
 
 	{#if showSuggestions}
 		<ul
+			bind:this={suggestionsContainer}
 			id="simpsons-search-listbox"
 			class="absolute z-50 mt-1 max-h-80 w-full overflow-auto rounded-lg border border-yellow-400/50 bg-gray-800 shadow-xl"
 			role="listbox"
@@ -130,21 +140,30 @@
 				<li
 					role="option"
 					aria-selected={index === selectedIndex}
-					class="flex cursor-pointer items-center gap-3 px-4 py-2 transition-colors hover:bg-gray-700 {index ===
+					class="flex items-center gap-3 px-4 py-2 transition-colors hover:bg-gray-700 {index ===
 					selectedIndex
 						? 'bg-yellow-400/20'
 						: ''}"
-					onmousedown={() => selectCharacter(suggestion)}
-					onkeydown={(e) => e.key === 'Enter' && selectCharacter(suggestion)}
 				>
-					<img
-						src={getImageUrl(suggestion.portrait_path)}
-						alt={suggestion.name}
-						class="h-10 w-10 rounded-full border-2 border-yellow-400 object-cover"
-					/>
-					<div>
-						<p class="font-medium text-white">{suggestion.name}</p>
-						<p class="text-sm text-gray-400">{suggestion.occupation || 'Unknown'}</p>
+					<div
+						class="flex flex-1 cursor-pointer items-center gap-3"
+						onclick={() => selectCharacter(suggestion)}
+						onkeydown={(e) => e.key === 'Enter' && selectCharacter(suggestion)}
+						role="button"
+						tabindex="0"
+					>
+						<img
+							src={getImageUrl(suggestion.portrait_path)}
+							alt={suggestion.name}
+							class="h-10 w-10 rounded-full border-2 border-yellow-400 object-cover"
+						/>
+						<div class="flex-1">
+							<p class="font-medium text-white">{suggestion.name}</p>
+							<p class="text-sm text-gray-400">{suggestion.occupation || 'Unknown'}</p>
+						</div>
+					</div>
+					<div class="flex-shrink-0">
+						<FavoriteButton characterId={suggestion.id} size="sm" />
 					</div>
 				</li>
 			{/each}

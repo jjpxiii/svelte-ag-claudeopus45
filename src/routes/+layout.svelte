@@ -25,6 +25,9 @@
 			<nav class="flex gap-4">
 				<a href="/" class="text-gray-300 transition-colors hover:text-yellow-400"> Home </a>
 				<a href="/search" class="text-gray-300 transition-colors hover:text-yellow-400"> Search </a>
+				<a href="/favorites" class="text-gray-300 transition-colors hover:text-yellow-400">
+					Favorites
+				</a>
 			</nav>
 		</div>
 	</header>
